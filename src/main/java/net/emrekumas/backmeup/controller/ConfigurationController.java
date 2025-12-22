@@ -3,7 +3,7 @@ package net.emrekumas.backmeup.controller;
 import net.minecraft.server.MinecraftServer;
 
 import java.nio.file.Path;
-import java.util.Map;
+import api.config.AddonConfig;
 
 import static net.emrekumas.backmeup.constants.ConfigProperties.*;
 
@@ -21,15 +21,15 @@ public class ConfigurationController {
     private String cleanupPolicy;
     private int queueSize;
 
-    public void loadConfigurations(Map<String, String> propertyValues) {
-        enabled = Boolean.parseBoolean(propertyValues.get(ENABLED.name()));
-        notificationEnabled = Boolean.parseBoolean(propertyValues.get(NOTIFICATION.name()));
-        dayStartOffset = Long.parseLong(propertyValues.get(DAY_START_OFFSET.name()));
-        backupFolderString = propertyValues.get(BACKUP_FOLDER.name());
-        backupFrequencyUnit = propertyValues.get(BACKUP_FREQUENCY_UNIT.name());
-        backupFrequency = Integer.parseInt(propertyValues.get(BACKUP_FREQUENCY.name()));
-        cleanupPolicy = propertyValues.get(CLEANUP_POLICY.name());
-        queueSize = Integer.parseInt(propertyValues.get(QUEUE_SIZE.name()));
+    public void loadConfigurations(AddonConfig config) {
+        enabled = config.getBoolean(ENABLED.name());
+        notificationEnabled = config.getBoolean(NOTIFICATION.name());
+        dayStartOffset = config.getLong(DAY_START_OFFSET.name());
+        backupFolderString = config.getString(BACKUP_FOLDER.name());
+        backupFrequencyUnit = config.getString(BACKUP_FREQUENCY_UNIT.name());
+        backupFrequency = config.getInt(BACKUP_FREQUENCY.name());
+        cleanupPolicy = config.getString(CLEANUP_POLICY.name());
+        queueSize = config.getInt(QUEUE_SIZE.name());
     }
 
     public boolean isEnabled() {
